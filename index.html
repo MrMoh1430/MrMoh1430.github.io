@@ -50,7 +50,11 @@ h3{font-size:21px;font-weight:300}
 .r{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:6px 32px;padding:18px 0;align-items:baseline}
 .g{display:flex;flex-wrap:wrap;gap:10px 34px;margin-top:30px;font-size:19px}
 footer{text-align:center;padding:40px 20px 90px}
-footer svg{display:block;width:44px;margin:0 auto 22px}
+footer{display:flex;justify-content:center;align-items:flex-start;gap:30px}
+footer div svg{display:block;width:44px;margin:13px auto 22px}
+footer .q{padding:0 4px 8px;transition:transform .5s,filter .5s}
+footer .q svg{display:block;width:38px}
+footer .q:hover{transform:translateY(-4px);filter:drop-shadow(0 0 14px #2ee6c080)}
 .me{font-size:20px;color:var(--ink);max-width:56ch}
 @media(max-width:560px){.r{grid-template-columns:minmax(0,1fr)}}
 </style>
@@ -76,7 +80,7 @@ footer svg{display:block;width:44px;margin:0 auto 22px}
 <div class="r"><h3>Crash Team Racing Nitro-Fueled</h3><p>Karts and drifting, better with friends.</p></div>
 <div class="g"><span>Minecraft</span><span>Crash Bandicoot 4</span><span>BeamNG.drive</span><span>Driver San Francisco</span><span>Forza Horizon 5</span></div></section>
 </main>
-<footer><svg viewBox="98 154 316 220" aria-hidden="true"><path d="M116 356V172L256 316 396 172V356" fill="none" stroke="#f6f6f2" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/><circle cx="256" cy="186" r="19" fill="#fff"/></svg>Moh</footer>
+<footer><div><svg viewBox="98 154 316 220" aria-hidden="true"><path d="M116 356V172L256 316 396 172V356" fill="none" stroke="#f6f6f2" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/><circle cx="256" cy="186" r="19" fill="#fff"/></svg>Moh</div><a class="q" href="https://qalaa.org" target="_blank" rel="noopener" aria-label="Qalaa"><svg viewBox="14 9 36 41" aria-hidden="true"><defs><linearGradient id="qg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#2ee6c0"/><stop offset="1" stop-color="#1687a8"/></linearGradient></defs><path fill="url(#qg)" d="M14 24h6v5h5v-5h14v5h5v-5h6v26H38V40a6 6 0 0 0-12 0v10H14z"/><path fill="#e8b872" d="M31 9h2v15h-2zM33 9l10 3.75L33 16.5z"/></svg></a></footer>
 <style>
 .wait{opacity:0;transform:translateY(18px)}
 .in{transition:opacity 1s ease,transform 1s cubic-bezier(.2,.7,.2,1)}
