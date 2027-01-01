@@ -27,11 +27,20 @@ h1{font-size:clamp(40px,6vw,52px)}
 header p{margin-top:14px;font-size:18px;max-width:30ch}
 header i{position:absolute;right:16%;top:34%;width:8px;height:8px;}
 header svg{position:absolute;width:190px;left:50%;top:50%;transform:translate(-50%,-14.5%)}
-header i::before{content:"";position:absolute;inset:calc(-1*min(190px,15vw));border-radius:50%;background:radial-gradient(closest-side,#ffffff30,#ffffff0d 40%,transparent);animation:b 6s ease-in-out infinite alternate}
+header i::before{content:"";position:absolute;inset:calc(-1*min(190px,15vw));border-radius:50%;background:radial-gradient(closest-side,#ffffff30,#ffffff0d 40%,transparent);animation:gl 1.8s 1.9s ease both,b 5s 3.7s ease-in-out infinite alternate}
 @keyframes b{from{opacity:.45}}
+@keyframes gl{from{opacity:0}to{opacity:.45}}
+@keyframes dr{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes fall{from{opacity:0;transform:translateY(-130px)}}
+@keyframes fl{to{transform:translateY(9px)}}
+@keyframes up{from{opacity:0;transform:translateY(16px)}}
+header svg{overflow:visible}
+header path{stroke-dasharray:1;animation:dr 1.7s .2s cubic-bezier(.6,0,.2,1) both}
+header circle{animation:fall 1.3s 1.3s cubic-bezier(.2,.8,.2,1) backwards,fl 5s 2.6s ease-in-out infinite alternate}
+header h1{animation:up 1.2s .5s ease backwards}header p{animation:up 1.2s .9s ease backwards}
 @media(max-width:620px){header i{top:14%;right:auto;left:72px}header svg{width:96px}}
 </style>
-<header><i><svg viewBox="98 154 316 220" role="img" aria-label="Moh logo"><path d="M116 356V172L256 316 396 172V356" fill="none" stroke="#f6f6f2" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/><circle cx="256" cy="186" r="19" fill="#fff"/></svg></i><h1>I'm Moh</h1><p>I play, I tinker, and I build things quietly.</p></header>
+<header><i><svg viewBox="98 154 316 220" role="img" aria-label="Moh logo"><path pathLength="1" d="M116 356V172L256 316 396 172V356" fill="none" stroke="#f6f6f2" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/><circle cx="256" cy="186" r="19" fill="#fff"/></svg></i><h1>I'm Moh</h1><p>I play, I tinker, and I build things quietly.</p></header>
 
 <style>
 main{max-width:920px;margin:auto;padding:0 max(6vw,20px)}
@@ -68,4 +77,27 @@ footer svg{display:block;width:44px;margin:0 auto 22px}
 <div class="g"><span>Minecraft</span><span>Crash Bandicoot 4</span><span>BeamNG.drive</span><span>Driver San Francisco</span><span>Forza Horizon 5</span></div></section>
 </main>
 <footer><svg viewBox="98 154 316 220" aria-hidden="true"><path d="M116 356V172L256 316 396 172V356" fill="none" stroke="#f6f6f2" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/><circle cx="256" cy="186" r="19" fill="#fff"/></svg>Moh</footer>
+<style>
+.wait{opacity:0;transform:translateY(18px)}
+.in{transition:opacity 1s ease,transform 1s cubic-bezier(.2,.7,.2,1)}
+.r h3,.r p,.g span{transition:color .5s,transform .5s}
+@media(hover:hover){.r:hover h3{transform:translateX(8px)}.r:hover p{color:var(--ink)}.g span:hover{color:#fff}}
+#lamp{position:fixed;left:-260px;top:-260px;width:520px;height:520px;border-radius:50%;pointer-events:none;opacity:0;transition:opacity 1s;background:radial-gradient(closest-side,#ffffff12,transparent)}
+</style>
+<div id="lamp" aria-hidden="true"></div>
+<script>{
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
+  const els=document.querySelectorAll('h2,.me,.r,.g span,footer');
+  const seen=new IntersectionObserver(list=>{let n=0;for(const e of list)if(e.isIntersecting){
+    e.target.style.transitionDelay=n++*90+'ms';e.target.classList.add('in');e.target.classList.remove('wait');seen.unobserve(e.target)}},{rootMargin:'0px 0px -6% 0px'});
+  for(const e of els){e.classList.add('wait');seen.observe(e)}
+  if(matchMedia('(pointer:fine)').matches){
+    const lamp=document.getElementById('lamp');let x=0,y=0,tx=0,ty=0,on=false;
+    const step=()=>{x+=(tx-x)*.09;y+=(ty-y)*.09;lamp.style.transform=`translate(${x}px,${y}px)`;
+      if(Math.abs(tx-x)+Math.abs(ty-y)>.5)requestAnimationFrame(step);else on=false};
+    addEventListener('pointermove',e=>{tx=e.clientX;ty=e.clientY;if(lamp.style.opacity!=='1'){x=tx;y=ty;lamp.style.opacity='1'}if(!on){on=true;requestAnimationFrame(step)}});
+    document.documentElement.addEventListener('pointerleave',()=>lamp.style.opacity='0');
+  }
+}
+}</script>
 </body></html>
