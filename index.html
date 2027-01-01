@@ -27,7 +27,7 @@ h1{font-size:clamp(40px,6vw,52px)}
 header p{margin-top:14px;font-size:18px;max-width:30ch}
 header i{position:absolute;right:16%;top:34%;width:8px;height:8px;}
 header svg{position:absolute;width:190px;left:50%;top:50%;transform:translate(-50%,-14.5%)}
-header i::before{content:"";position:absolute;inset:calc(-1*min(190px,15vw));border-radius:50%;background:radial-gradient(closest-side,#ffffff30,#ffffff0d 40%,transparent);animation:gl 1.8s 1.9s ease both,b 5s 3.7s ease-in-out infinite alternate}
+header i::before{content:"";position:absolute;inset:calc(-1*min(190px,15vw));border-radius:50%;background:radial-gradient(closest-side,#ffffff30,#ffffff0d 40%,transparent);animation:gl .9s 1s ease both,b 4s 1.9s ease-in-out infinite alternate}
 @keyframes b{from{opacity:.45}}
 @keyframes gl{from{opacity:0}to{opacity:.45}}
 @keyframes dr{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
@@ -35,13 +35,13 @@ header i::before{content:"";position:absolute;inset:calc(-1*min(190px,15vw));bor
 @keyframes fl{to{transform:translateY(9px)}}
 @keyframes up{from{opacity:0;transform:translateY(16px)}}
 header svg{overflow:visible}
-header path{stroke-dasharray:1;animation:dr 1.7s .2s cubic-bezier(.6,0,.2,1) both}
-header circle{animation:fall 1.3s 1.3s cubic-bezier(.2,.8,.2,1) backwards,fl 5s 2.6s ease-in-out infinite alternate}
-header h1{animation:up 1.2s .5s ease backwards}header p{animation:up 1.2s .9s ease backwards}
+header path{stroke-dasharray:1;animation:dr .9s .1s cubic-bezier(.6,0,.2,1) both}
+header circle{animation:fall .7s .7s cubic-bezier(.2,.8,.2,1) backwards,fl 4s 1.4s ease-in-out infinite alternate}
+header h1{animation:up .6s .15s ease backwards}header p{animation:up .6s .3s ease backwards}
 @media(max-width:620px){header i{top:14%;right:auto;left:72px}header svg{width:96px}}
 </style>
 <button id="lang" type="button" lang="ar">العربية</button>
-<header><i><svg viewBox="98 154 316 220" role="img" aria-label="Moh logo"><path pathLength="1" d="M116 356V172L256 316 396 172V356" fill="none" stroke="#f6f6f2" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/><circle cx="256" cy="186" r="19" fill="#fff"/></svg></i><h1 data-ar='أنا <bdi>Moh</bdi>'>I'm Moh</h1><p data-ar='قيمر ومودر، ودايم أتعلم.'>Gamer, modder, always learning.</p></header>
+<header><i><svg viewBox="98 154 316 220" role="img" aria-label="Moh logo"><path pathLength="1" d="M116 356V172L256 316 396 172V356" fill="none" stroke="#f6f6f2" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/><circle cx="256" cy="186" r="19" fill="#fff"/></svg></i><h1 data-ar='أنا <bdi>Moh</bdi>'>I'm Moh</h1><p data-ar='لاعب ومودر، ودايم أتعلم.'>Gamer, modder, always learning.</p></header>
 
 <style>
 main{max-width:920px;margin:auto;padding:0 max(6vw,20px)}
@@ -88,7 +88,7 @@ footer .q:hover{transform:translateY(-4px);filter:drop-shadow(0 0 14px #2ee6c080
 <footer><div><svg viewBox="98 154 316 220" aria-hidden="true"><path d="M116 356V172L256 316 396 172V356" fill="none" stroke="#f6f6f2" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/><circle cx="256" cy="186" r="19" fill="#fff"/></svg></div><svg class="x" viewBox="0 0 14 14" aria-hidden="true"><path d="M1 1l12 12M13 1L1 13" stroke="#919191" stroke-width="1.4" stroke-linecap="round"/></svg><a class="q" href="https://qalaa.org" target="_blank" rel="noopener" aria-label="Qalaa"><svg viewBox="14 9 36 41" aria-hidden="true"><defs><linearGradient id="qg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#2ee6c0"/><stop offset="1" stop-color="#1687a8"/></linearGradient></defs><path fill="url(#qg)" d="M14 24h6v5h5v-5h14v5h5v-5h6v26H38V40a6 6 0 0 0-12 0v10H14z"/><path fill="#e8b872" d="M31 9h2v15h-2zM33 9l10 3.75L33 16.5z"/></svg></a></footer>
 <style>
 .wait{opacity:0;transform:translateY(18px)}
-.in{transition:opacity 1s ease,transform 1s cubic-bezier(.2,.7,.2,1)}
+.in{transition:opacity .5s ease,transform .5s cubic-bezier(.2,.7,.2,1)}
 .r h3,.r p,.g span{transition:color .5s,transform .5s}
 @media(hover:hover){.r:hover h3{transform:translateX(8px)}.r:hover p{color:var(--ink)}.g span:hover{color:#fff}}
 #lamp{position:fixed;left:-260px;top:-260px;width:520px;height:520px;border-radius:50%;pointer-events:none;opacity:0;transition:opacity 1s;background:radial-gradient(closest-side,#ffffff12,transparent)}
@@ -103,7 +103,7 @@ body{position:relative}
 [dir=rtl] footer{direction:ltr}
 @media(max-width:620px){[dir=rtl] header i{left:72px}}
 @media(hover:hover){[dir=rtl] .r:hover h3{transform:translateX(-8px)}}
-header h1,header p,main{transition:opacity .28s}
+header h1,header p,main{transition:opacity .13s}
 .sw header h1,.sw header p,.sw main{opacity:0}
 </style>
 <script>{
@@ -115,14 +115,14 @@ const setLang=ar=>{root.lang=ar?'ar':'en';root.dir=ar?'rtl':'ltr';
 if(location.hash==='#ar')setLang(true);
 btn.addEventListener('click',()=>{const ar=root.lang!=='ar';document.body.classList.add('sw');
   setTimeout(()=>{setLang(ar);document.body.classList.remove('sw');
-    try{history.replaceState(null,'',ar?'#ar':location.pathname+location.search)}catch{}},280)});
+    try{history.replaceState(null,'',ar?'#ar':location.pathname+location.search)}catch{}},130)});
 addEventListener('hashchange',()=>setLang(location.hash==='#ar'));
 }</script>
 <script>{
 if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
   const els=document.querySelectorAll('h2,.me,.r,.g span,footer');
   const seen=new IntersectionObserver(list=>{let n=0;for(const e of list)if(e.isIntersecting){
-    e.target.style.transitionDelay=n++*90+'ms';e.target.classList.add('in');e.target.classList.remove('wait');seen.unobserve(e.target)}},{rootMargin:'0px 0px -6% 0px'});
+    e.target.style.transitionDelay=n++*45+'ms';e.target.classList.add('in');e.target.classList.remove('wait');seen.unobserve(e.target)}},{rootMargin:'0px 0px -6% 0px'});
   for(const e of els){e.classList.add('wait');seen.observe(e)}
   if(matchMedia('(pointer:fine)').matches){
     const lamp=document.getElementById('lamp');let x=0,y=0,tx=0,ty=0,on=false;
